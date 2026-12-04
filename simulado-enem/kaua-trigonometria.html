@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Recuperação de Trigonometria – Kauã</title>
+<meta name="theme-color" content="#111827">
+<style>
+:root{--ciano:#22d3ee;--roxo:#7c3aed;--lima:#a3e635;--fundo:#0b0f1a;--texto:#e6edf3;--cinza:#94a3b8;--verde:#22c55e;--vermelho:#ef4444;--card:#151b2b;--linha:#26304a;--suave:#1d2538}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+header{background:linear-gradient(135deg,#111827,#1e1b4b 60%,#312e81);padding:14px 16px;position:sticky;top:0;z-index:5;border-bottom:1px solid #3b3f8f}
+header h1{margin:0;font-size:17px}header .sub{font-size:12.5px;color:#c7d2fe}
+.bar{height:6px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:10px;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--ciano),var(--lima));transition:width .4s}
+main{max-width:720px;margin:0 auto;padding:16px 14px 110px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+h2{font-size:20px;margin:4px 0 10px}h3{font-size:16px;margin:16px 0 8px;color:var(--ciano)}
+p{margin:0 0 10px}b{color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:#0c2a40;color:#38bdf8;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 12px}th,td{border-bottom:1px solid var(--linha);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--ciano);font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+.tbl{overflow-x:auto}
+ul{padding-left:20px;margin:6px 0 10px}li{margin-bottom:6px}
+.eq{background:#0b0f1a;border:1px solid var(--linha);border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:15.5px;color:var(--lima);margin:8px 0 12px}
+.dica{background:rgba(163,230,53,.1);border-left:4px solid var(--lima);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.acc{border:1px solid var(--linha);border-radius:14px;margin-bottom:12px;overflow:hidden;background:var(--card)}
+.acc>button{width:100%;text-align:left;background:none;border:0;color:var(--texto);font:inherit;font-weight:800;font-size:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.acc .body{display:none;padding:0 16px 16px}.acc.on .body{display:block}.acc .seta{transition:transform .2s}.acc.on .seta{transform:rotate(90deg)}
+.ok{font-size:12px;color:var(--lima);margin-left:8px}
+.btn{border:0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.btn.y{background:var(--lima);color:#0b0f1a;width:100%}.btn.s{background:var(--suave);color:var(--ciano);border:1px solid var(--linha)}.btn.p{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0f1424;border-top:1px solid var(--linha);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
+.nav button{flex:1;background:none;border:0;color:var(--cinza);font:inherit;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
+.nav button span{font-size:22px}.nav button.on{color:var(--lima)}
+.flip{perspective:1000px;height:300px;margin:6px 0 14px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .v{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;border:1px solid var(--linha)}
+.flip .f{background:linear-gradient(135deg,#1e1b4b,#151b2b);font-size:21px;font-weight:800}
+.flip .v{background:linear-gradient(135deg,#0e2a36,#151b2b);transform:rotateY(180deg);font-size:16.5px}
+.flip small{display:block;margin-top:14px;font-size:12px;color:var(--cinza);font-weight:600}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.q{font-size:15.5px;font-weight:700;margin-bottom:12px}
+.alt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--linha);background:var(--suave);border-radius:12px;padding:12px;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;margin-bottom:10px}
+.alt .l{flex:0 0 30px;height:30px;border-radius:50%;background:#0b0f1a;border:1px solid var(--linha);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ciano)}
+.alt.c{border-color:var(--verde);background:#0b2a1a}.alt.c .l{background:var(--verde);color:#fff}
+.alt.e{border-color:var(--vermelho);background:#2e0f12}.alt.e .l{background:var(--vermelho);color:#fff}
+.exp{border-radius:12px;padding:12px;font-size:14.5px;margin-top:4px}.exp.c{background:rgba(34,197,94,.12);border:1px solid #166534}.exp.e{background:rgba(239,68,68,.12);border:1px solid #7f1d1d}
+.big{font-size:56px;font-weight:900;background:linear-gradient(90deg,var(--ciano),var(--lima));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;text-align:center;margin:10px 0}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--linha);font-size:15px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#a3e635;flex:none;margin-top:1px}
+.autora{text-align:center;font-size:12.5px;color:var(--cinza);margin:24px 0 8px;line-height:1.7}.autora b{color:var(--ciano)}.autora a{color:var(--ciano);text-decoration:none;font-weight:700}
+.hidden{display:none!important}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;background:var(--suave);border:1px solid var(--linha);color:var(--cinza);margin:0 4px 6px 0}
+</style>
+</head>
+<body>
+<header><h1>📐 Recuperação de Trigonometria · Kauã</h1><div class="sub" id="sub">Ciclo · Relação fundamental · Adição de arcos · Funções</div><div class="bar"><div id="prog"></div></div></header>
+<main id="app"></main>
+<div class="nav">
+ <button data-t="estudar" class="on"><span>📖</span>Estudar</button>
+ <button data-t="cartoes"><span>🃏</span>Cartões</button>
+ <button data-t="exercicios"><span>✍️</span>Exercícios</button>
+ <button data-t="revisao"><span>⚡</span>Revisão</button>
+</div>
+<script>
+const KEY="rec-trigonometria-kaua-v1";
+let S={lidas:{},q:{},chk:{},card:0};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};prog()};
+const $=id=>document.getElementById(id);
+const FOOT=`<div class="autora">Elaborado por <b>Dra. Gleyce Santana</b> · OAB/GO 43.167<br>Advogada especialista em Licitações Públicas<br><a href="https://instagram.com/dragleyce.licitacoes" target="_blank">📷 @dragleyce.licitacoes</a></div>`;
+
+const PARTES=[
+{id:"ciclo",t:"1. Ciclo trigonométrico e radianos",tempo:"35 min",h:`
+<p>O <b>ciclo trigonométrico</b> é uma circunferência de <b>raio 1</b>, com centro na origem. Os ângulos começam no ponto (1, 0) e crescem no <b>sentido anti-horário</b>.</p>
+<h3>Graus e radianos</h3>
+<div class="eq">π rad = 180°</div>
+<div class="tbl"><table><tr><th>Graus</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th><th>270°</th><th>360°</th></tr>
+<tr><td><b>Radianos</b></td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>π</td><td>3π/2</td><td>2π</td></tr></table></div>
+<ul><li><b>Graus → radianos:</b> multiplique por π/180. 120° = 120π/180 = <b>2π/3</b>.</li>
+<li><b>Radianos → graus:</b> troque π por 180°. 3π/4 = 3 × 180° ÷ 4 = <b>135°</b>.</li></ul>
+<h3>Quadrantes</h3>
+<div class="tbl"><table><tr><th>Quadrante</th><th>Ângulos</th><th>seno</th><th>cosseno</th><th>tangente</th></tr>
+<tr><td><b>1º</b></td><td>0° a 90°</td><td>+</td><td>+</td><td>+</td></tr>
+<tr><td><b>2º</b></td><td>90° a 180°</td><td>+</td><td>−</td><td>−</td></tr>
+<tr><td><b>3º</b></td><td>180° a 270°</td><td>−</td><td>−</td><td>+</td></tr>
+<tr><td><b>4º</b></td><td>270° a 360°</td><td>−</td><td>+</td><td>−</td></tr></table></div>
+<div class="dica">🧠 No ciclo, <b>cosseno é o eixo x</b> (horizontal) e <b>seno é o eixo y</b> (vertical). Seno positivo = em cima; cosseno positivo = à direita.</div>
+<h3>Arcos côngruos</h3>
+<p>Ângulos que param no mesmo ponto do ciclo. Tire voltas de 360°: 390° = 360° + 30° → mesmo ponto de 30°. 750° − 720° = 30°.</p>`},
+{id:"valores",t:"2. Valores notáveis e redução ao 1º quadrante",tempo:"35 min",h:`
+<h3>Tabela que precisa estar na cabeça</h3>
+<div class="tbl"><table><tr><th></th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th><th>270°</th><th>360°</th></tr>
+<tr><td><b>sen</b></td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td><td>0</td><td>−1</td><td>0</td></tr>
+<tr><td><b>cos</b></td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td><td>−1</td><td>0</td><td>1</td></tr>
+<tr><td><b>tg</b></td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>não existe</td><td>0</td><td>não existe</td><td>0</td></tr></table></div>
+<div class="dica">🖐️ <b>Macete:</b> o seno de 30°, 45° e 60° é √1/2, √2/2 e √3/2. O cosseno é a mesma sequência ao contrário. <b>tg = sen ÷ cos</b>.</div>
+<h3>Redução ao 1º quadrante</h3>
+<p>Ache o ângulo do 1º quadrante "espelhado" e aplique o <b>sinal do quadrante</b>.</p>
+<div class="tbl"><table><tr><th>Quadrante</th><th>Ângulo de referência</th><th>Exemplo</th></tr>
+<tr><td><b>2º</b></td><td>180° − x</td><td>sen 150° = sen 30° = 1/2 · cos 120° = −cos 60° = −1/2</td></tr>
+<tr><td><b>3º</b></td><td>x − 180°</td><td>sen 210° = −sen 30° = −1/2 · cos 225° = −√2/2</td></tr>
+<tr><td><b>4º</b></td><td>360° − x</td><td>cos 300° = cos 60° = 1/2 · sen 330° = −1/2</td></tr></table></div>`},
+{id:"relacao",t:"3. Relação trigonométrica fundamental",tempo:"30 min",h:`
+<div class="eq">sen²x + cos²x = 1</div>
+<p>Vale para <b>qualquer</b> ângulo. Serve para achar o cosseno quando se sabe o seno (e vice-versa).</p>
+<h3>Passo a passo</h3>
+<p>Se sen x = 3/5 e x está no <b>2º quadrante</b>, quanto vale cos x?</p>
+<ol><li>(3/5)² + cos²x = 1 → 9/25 + cos²x = 1</li><li>cos²x = 16/25 → cos x = ±4/5</li><li>No 2º quadrante o cosseno é negativo → <b>cos x = −4/5</b></li></ol>
+<p>E a tangente: tg x = sen ÷ cos = (3/5) ÷ (−4/5) = <b>−3/4</b>.</p>
+<div class="dica">⚠️ O erro mais comum é esquecer o <b>sinal do quadrante</b> no final. Sempre olhe o quadrante!</div>
+<h3>Outras razões</h3>
+<div class="tbl"><table><tr><th>Razão</th><th>Fórmula</th></tr>
+<tr><td><b>tangente</b></td><td>tg x = sen x ÷ cos x</td></tr>
+<tr><td><b>cotangente</b></td><td>cotg x = cos x ÷ sen x</td></tr>
+<tr><td><b>secante</b></td><td>sec x = 1 ÷ cos x</td></tr>
+<tr><td><b>cossecante</b></td><td>cossec x = 1 ÷ sen x</td></tr></table></div>`},
+{id:"adicao",t:"4. Fórmulas de adição de arcos",tempo:"40 min",h:`
+<p>Servem para calcular seno e cosseno de ângulos como 15°, 75° e 105°, usando 30°, 45° e 60°.</p>
+<div class="eq">sen(a ± b) = sen a · cos b ± sen b · cos a</div>
+<div class="eq">cos(a ± b) = cos a · cos b ∓ sen a · sen b</div>
+<div class="eq">tg(a + b) = (tg a + tg b) ÷ (1 − tg a · tg b)</div>
+<div class="dica">🧠 <b>Seno</b> mistura (sen·cos) e <b>mantém</b> o sinal. <b>Cosseno</b> separa (cos·cos e sen·sen) e <b>troca</b> o sinal: cos(a + b) tem menos no meio.</div>
+<h3>Exemplos resolvidos</h3>
+<ul><li><b>sen 75°</b> = sen(45° + 30°) = (√2/2)(√3/2) + (√2/2)(1/2) = <b>(√6 + √2)/4</b></li>
+<li><b>cos 75°</b> = cos(45° + 30°) = (√2/2)(√3/2) − (√2/2)(1/2) = <b>(√6 − √2)/4</b></li>
+<li><b>cos 15°</b> = cos(45° − 30°) = (√2/2)(√3/2) + (√2/2)(1/2) = <b>(√6 + √2)/4</b></li>
+<li><b>tg 75°</b> = (1 + √3/3) ÷ (1 − √3/3) = <b>2 + √3</b></li></ul>
+<h3>Arco duplo (caso especial: a = b)</h3>
+<div class="eq">sen 2x = 2 · sen x · cos x   ·   cos 2x = cos²x − sen²x</div>
+<p>Se sen x = 3/5 e cos x = 4/5: sen 2x = 2 × 3/5 × 4/5 = <b>24/25</b> e cos 2x = 16/25 − 9/25 = <b>7/25</b>.</p>`},
+{id:"funcoes",t:"5. Funções trigonométricas",tempo:"40 min",h:`
+<h3>Seno e cosseno</h3>
+<div class="tbl"><table><tr><th></th><th>f(x) = sen x</th><th>f(x) = cos x</th></tr>
+<tr><td><b>Domínio</b></td><td>todos os reais</td><td>todos os reais</td></tr>
+<tr><td><b>Imagem</b></td><td>[−1, 1]</td><td>[−1, 1]</td></tr>
+<tr><td><b>Período</b></td><td>2π</td><td>2π</td></tr>
+<tr><td><b>Começa em x = 0</b></td><td>0, sobe até 1 em π/2</td><td>1, desce até −1 em π</td></tr></table></div>
+<p>O gráfico é uma onda (senoide) que se repete a cada período.</p>
+<h3>A forma geral: f(x) = a + b · sen(c · x)</h3>
+<div class="tbl"><table><tr><th>Parâmetro</th><th>O que faz</th><th>Fórmula</th></tr>
+<tr><td><b>a</b></td><td>Sobe ou desce o gráfico</td><td>—</td></tr>
+<tr><td><b>b</b></td><td>Estica na vertical (amplitude)</td><td>Imagem = [a − |b|, a + |b|]</td></tr>
+<tr><td><b>c</b></td><td>Muda o tamanho da onda</td><td>Período = 2π ÷ |c|</td></tr></table></div>
+<h3>Exemplos</h3>
+<ul><li>f(x) = 3 sen x → imagem <b>[−3, 3]</b>, período 2π.</li>
+<li>f(x) = 1 + 2 cos x → imagem <b>[−1, 3]</b>.</li>
+<li>f(x) = sen(2x) → período 2π ÷ 2 = <b>π</b>.</li>
+<li>f(x) = 2 + 3 sen(2x) → imagem <b>[−1, 5]</b>, período <b>π</b>.</li>
+<li>f(x) = 5 − 2 sen x: valor <b>máximo 7</b> (quando sen x = −1) e mínimo 3.</li></ul>
+<h3>Tangente</h3>
+<p>f(x) = tg x tem período <b>π</b>, imagem em todos os reais e <b>não existe</b> em 90°, 270°… (π/2 + kπ).</p>`}
+];
+
+const CARDS=[
+["π rad em graus","180°"],
+["60° em radianos","π/3"],
+["Graus → radianos","Multiplica por π/180. 120° = 2π/3."],
+["Seno e cosseno no ciclo","Cosseno = eixo x (horizontal). Seno = eixo y (vertical)."],
+["Sinais no 2º quadrante","sen +, cos −, tg −."],
+["Sinais no 3º quadrante","sen −, cos −, tg +."],
+["Sinais no 4º quadrante","sen −, cos +, tg −."],
+["sen 30°, 45°, 60°","1/2, √2/2, √3/2."],
+["cos 30°, 45°, 60°","√3/2, √2/2, 1/2."],
+["tg 30°, 45°, 60°","√3/3, 1, √3."],
+["sen 90° e cos 180°","1 e −1."],
+["sen 150°","sen 30° = 1/2 (2º quadrante, seno positivo)."],
+["cos 120°","−cos 60° = −1/2."],
+["Arcos côngruos","Mesmo ponto no ciclo: tira voltas de 360°. 390° ≡ 30°."],
+["Relação fundamental","sen²x + cos²x = 1"],
+["tg, sec, cossec","tg = sen/cos · sec = 1/cos · cossec = 1/sen."],
+["sen(a + b)","sen a·cos b + sen b·cos a"],
+["cos(a + b)","cos a·cos b − sen a·sen b (o sinal troca)."],
+["sen 75°","(√6 + √2)/4"],
+["sen 2x e cos 2x","sen 2x = 2 sen x cos x · cos 2x = cos²x − sen²x."],
+["Imagem de sen x e cos x","[−1, 1]"],
+["Período de sen x","2π. Com sen(cx): 2π ÷ |c|."],
+["Imagem de a + b·sen x","[a − |b|, a + |b|]"],
+["Período da tangente","π"]
+];
+
+const QS=[
+{p:"O ângulo de 120° em radianos é:",a:["π/3","2π/3","3π/4","5π/6","π/6"],r:1,e:"120 × π/180 = 120π/180 = 2π/3."},
+{p:"O ângulo de 3π/4 rad em graus é:",a:["45°","120°","135°","150°","270°"],r:2,e:"Troque π por 180°: 3 × 180° ÷ 4 = 540° ÷ 4 = 135°."},
+{p:"Um ângulo de 200° está no:",a:["1º quadrante","2º quadrante","3º quadrante","4º quadrante","eixo y"],r:2,e:"O 3º quadrante vai de 180° a 270°. 200° está nele."},
+{p:"No 2º quadrante, os sinais de seno e cosseno são, respectivamente:",a:["+ e +","+ e −","− e −","− e +","0 e +"],r:1,e:"No 2º quadrante o ponto está em cima (seno +) e à esquerda (cosseno −)."},
+{p:"O valor de sen 30° + cos 60° é:",a:["0","1/2","1","√3","√3/2"],r:2,e:"sen 30° = 1/2 e cos 60° = 1/2. Soma = 1."},
+{p:"O valor de tg 45° é:",a:["0","1/2","√2/2","1","√3"],r:3,e:"tg 45° = sen 45° ÷ cos 45° = (√2/2) ÷ (√2/2) = 1."},
+{p:"O valor de sen 150° é:",a:["−1/2","1/2","√3/2","−√3/2","1"],r:1,e:"150° está no 2º quadrante: referência 180° − 150° = 30°. Seno é positivo no 2º: sen 150° = 1/2."},
+{p:"O valor de cos 120° é:",a:["1/2","−1/2","√3/2","−√3/2","0"],r:1,e:"Referência 180° − 120° = 60°. Cosseno é negativo no 2º quadrante: cos 120° = −1/2."},
+{p:"O valor de sen 210° é:",a:["1/2","−1/2","√3/2","−√3/2","−1"],r:1,e:"210° está no 3º quadrante: referência 210° − 180° = 30°. Seno é negativo no 3º: −1/2."},
+{p:"O valor de cos 300° é:",a:["−1/2","1/2","√3/2","−√3/2","1"],r:1,e:"4º quadrante: referência 360° − 300° = 60°. Cosseno é positivo no 4º: cos 300° = 1/2."},
+{p:"O valor de sen 750° é:",a:["0","1/2","√2/2","√3/2","1"],r:1,e:"750° − 2 × 360° = 30° (arcos côngruos). sen 750° = sen 30° = 1/2."},
+{p:"Se sen x = 3/5 e x está no 2º quadrante, então cos x vale:",a:["4/5","−4/5","3/4","−3/4","−3/5"],r:1,e:"sen² + cos² = 1 → 9/25 + cos² = 1 → cos² = 16/25 → cos = ±4/5. No 2º quadrante o cosseno é negativo: −4/5."},
+{p:"Com sen x = 3/5 e cos x = −4/5, a tangente de x é:",a:["3/4","−3/4","4/3","−4/3","−1"],r:1,e:"tg x = sen ÷ cos = (3/5) ÷ (−4/5) = −3/4."},
+{p:"Se cos x = 1/2 e x está no 4º quadrante, então sen x vale:",a:["1/2","−1/2","√3/2","−√3/2","0"],r:3,e:"sen² = 1 − 1/4 = 3/4 → sen = ±√3/2. No 4º quadrante o seno é negativo: −√3/2."},
+{p:"Pela relação fundamental, o valor de sen²40° + cos²40° é:",a:["0","1/2","1","2","depende do ângulo"],r:2,e:"sen²x + cos²x = 1 para qualquer ângulo."},
+{p:"Usando sen(a + b), o valor de sen 75° = sen(45° + 30°) é:",a:["(√6 + √2)/4","(√6 − √2)/4","√3/2","1/2","(√2 + √3)/2"],r:0,e:"sen 45°·cos 30° + sen 30°·cos 45° = (√2/2)(√3/2) + (1/2)(√2/2) = √6/4 + √2/4 = (√6 + √2)/4."},
+{p:"O valor de cos 75° = cos(45° + 30°) é:",a:["(√6 + √2)/4","(√6 − √2)/4","1/2","√2/2","(√3 − 1)/2"],r:1,e:"cos 45°·cos 30° − sen 45°·sen 30° = √6/4 − √2/4 = (√6 − √2)/4. No cosseno da soma, o sinal fica negativo."},
+{p:"O valor de cos 15° = cos(45° − 30°) é:",a:["(√6 − √2)/4","(√6 + √2)/4","√3/2","1/2","(√2 − √6)/4"],r:1,e:"cos 45°·cos 30° + sen 45°·sen 30° = √6/4 + √2/4 = (√6 + √2)/4. Na diferença, o cosseno fica com sinal positivo."},
+{p:"Se sen x = 3/5 e cos x = 4/5, então sen 2x vale:",a:["6/5","12/25","24/25","7/25","1"],r:2,e:"sen 2x = 2 · sen x · cos x = 2 × 3/5 × 4/5 = 24/25."},
+{p:"A imagem da função f(x) = 3 sen x é:",a:["[−1, 1]","[0, 3]","[−3, 3]","[3, 4]","todos os reais"],r:2,e:"sen x vai de −1 a 1. Multiplicando por 3: de −3 a 3."},
+{p:"O período da função f(x) = sen(2x) é:",a:["π/2","π","2π","4π","2"],r:1,e:"Período = 2π ÷ |c| = 2π ÷ 2 = π."},
+{p:"A função f(x) = 2 + 3 sen(2x) tem imagem e período, respectivamente:",a:["[−1, 5] e π","[2, 5] e 2π","[−3, 3] e π","[−1, 5] e 2π","[1, 3] e π/2"],r:0,e:"Imagem: [2 − 3, 2 + 3] = [−1, 5]. Período: 2π ÷ 2 = π."},
+{p:"O valor máximo da função f(x) = 5 − 2 sen x é:",a:["3","5","7","10","2"],r:2,e:"O máximo ocorre quando sen x = −1: f = 5 − 2 × (−1) = 7."}
+];
+
+const BOLSO=["<b>π rad = 180°</b>. 30° = π/6 · 45° = π/4 · 60° = π/3 · 90° = π/2.","Ciclo de raio 1: <b>cos = eixo x</b>, <b>sen = eixo y</b>. Sentido anti-horário.","Sinais: 1º (+,+) · 2º sen + · 3º tg + · 4º cos +.","sen 30°, 45°, 60° = <b>1/2, √2/2, √3/2</b>; cosseno é o contrário; <b>tg = sen ÷ cos</b>.","<b>Redução</b>: 2º → 180° − x · 3º → x − 180° · 4º → 360° − x. Depois aplique o sinal.","<b>Côngruos</b>: tire voltas de 360°.","<b>sen²x + cos²x = 1</b>. Não esqueça o sinal do quadrante.","<b>sen(a ± b)</b> = sen a cos b ± sen b cos a (mantém o sinal).","<b>cos(a ± b)</b> = cos a cos b ∓ sen a sen b (troca o sinal).","sen 75° = cos 15° = <b>(√6 + √2)/4</b> · cos 75° = sen 15° = <b>(√6 − √2)/4</b>.","<b>sen 2x = 2 sen x cos x</b> · <b>cos 2x = cos²x − sen²x</b>.","f(x) = a + b·sen(cx): imagem <b>[a − |b|, a + |b|]</b> · período <b>2π ÷ |c|</b>.","sen e cos: imagem [−1, 1], período 2π · tg: período π."];
+const CHK=["Converto graus em radianos e radianos em graus","Sei os sinais de seno, cosseno e tangente em cada quadrante","Sei de cor a tabela de 30°, 45° e 60°","Reduzo ângulos ao 1º quadrante","Trabalho com arcos côngruos","Uso sen² + cos² = 1 com o sinal certo","Calculo seno e cosseno da soma e da diferença","Uso as fórmulas do arco duplo","Acho imagem e período de funções trigonométricas","Acho o valor máximo e mínimo de uma função"];
+
+function prog(){
+  const tot=PARTES.length+QS.length+CHK.length;
+  const feito=Object.keys(S.lidas).length+Object.keys(S.q).length+Object.values(S.chk).filter(Boolean).length;
+  $("prog").style.width=Math.round(feito/tot*100)+"%";
+  $("sub").textContent=`Progresso: ${Math.round(feito/tot*100)}% · ${Object.values(S.q).filter(x=>x.ok).length}/${QS.length} exercícios certos`;
+}
+let aba="estudar",qi=0,flipOn=false;
+function estudar(){
+  return `<div class="card"><span class="tag">Plano de estudo</span><h2>Olá, Kauã! 👋</h2><p>Revisão para a <b>prova de recuperação de Trigonometria (10/12)</b>, com os 4 conteúdos da lista da escola. Faça todas as contas no papel e decore a tabela de 30°, 45° e 60° antes de tudo: ela é usada em quase todas as questões. Toque para abrir.</p>
+  <span class="pill">⏱ ~3h no total</span><span class="pill">📖 5 partes</span><span class="pill">✍️ 23 exercícios</span></div>`+
+  PARTES.map((p,i)=>`<div class="acc" id="acc-${p.id}"><button onclick="abrir('${p.id}')"><span>${p.t}${S.lidas[p.id]?'<span class="ok">✓ lido</span>':''}</span><span class="seta">›</span></button><div class="body">
+   <p style="color:var(--cinza);font-size:13px">⏱ ${p.tempo}</p>${p.h}
+   <button class="btn y" style="margin-top:8px" onclick="lido('${p.id}')">${S.lidas[p.id]?"✓ Parte concluída":"Terminei esta parte ✓"}</button></div></div>`).join("")+
+  `<div class="card"><p style="margin:0">Depois de ler, vá em <b>🃏 Cartões</b> para memorizar e em <b>✍️ Exercícios</b> para treinar.</p></div>`;
+}
+function abrir(id){const el=$("acc-"+id);el.classList.toggle("on")}
+function lido(id){S.lidas[id]=1;save();render();setTimeout(()=>{const n=PARTES.findIndex(p=>p.id===id)+1;if(PARTES[n])$("acc-"+PARTES[n].id).classList.add("on")},50)}
+function cartoes(){
+  const i=S.card%CARDS.length,c=CARDS[i];
+  return `<div class="card"><span class="tag">Cartões de memória</span><p style="margin:0">Leia a frente, tente lembrar a resposta e toque no cartão para virar.</p></div>
+  <div class="flip ${flipOn?'on':''}" onclick="virar()"><div class="in"><div class="f">${c[0]}<small>Toque para ver a resposta · ${i+1} de ${CARDS.length}</small></div><div class="v">${c[1]}<small>Toque para voltar</small></div></div></div>
+  <div class="row"><button class="btn s" onclick="mudar(-1)">‹ Anterior</button><button class="btn p" onclick="mudar(1)">Próximo ›</button></div>
+  <button class="btn s" style="width:100%;margin-top:10px" onclick="embaralhar()">🔀 Embaralhar</button>`;
+}
+function virar(){flipOn=!flipOn;document.querySelector(".flip").classList.toggle("on",flipOn)}
+function mudar(d){flipOn=false;S.card=(S.card+d+CARDS.length)%CARDS.length;save();render()}
+function embaralhar(){for(let i=CARDS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[CARDS[i],CARDS[j]]=[CARDS[j],CARDS[i]]}S.card=0;flipOn=false;save();render()}
+function exercicios(){
+  const feitos=Object.keys(S.q).length,cert=Object.values(S.q).filter(x=>x.ok).length;
+  if(qi>=QS.length){
+    const pct=Math.round(cert/QS.length*100);
+    return `<div class="card" style="text-align:center"><span class="tag">Resultado</span><div class="big">${cert}/${QS.length}</div><p><b>${pct>=80?"Excelente, Kauã! Pronto para a recuperação de Trigonometria 🚀":pct>=60?"Bom! Revise os que errou 💪":"Releia os resumos e tente de novo 📚"}</b></p>
+    <button class="btn y" onclick="refazer()">Refazer exercícios</button><button class="btn s" style="width:100%;margin-top:8px" onclick="qi=0;render()">Ver as questões de novo</button></div>`;
+  }
+  const q=QS[qi],r=S.q[qi];
+  let h=`<div class="card"><span class="tag">Exercício ${qi+1} de ${QS.length}</span><div class="q">${q.p}</div>`+
+  ordem(qi).map((k,pos)=>{let c="";if(r){if(k===q.r)c="c";else if(k===r.esc)c="e"}return `<button class="alt ${c}" onclick="resp(${k})"><span class="l">${"ABCDE"[pos]}</span><span>${q.a[k]}</span></button>`}).join("");
+  if(r)h+=`<div class="exp ${r.ok?'c':'e'}"><b>${r.ok?"✅ Acertou!":"❌ Não foi dessa vez. Resposta: "+"ABCDE"[ordem(qi).indexOf(q.r)]}</b><br>${q.e}</div>`;
+  h+=`</div><div class="row"><button class="btn s" onclick="qi=Math.max(0,qi-1);render()" ${qi===0?"disabled":""}>‹ Voltar</button><button class="btn p" onclick="qi++;render()">${qi===QS.length-1?"Ver resultado":"Próximo ›"}</button></div>
+  <p style="text-align:center;color:var(--cinza);font-size:13px;margin-top:10px">${cert} certos de ${feitos} respondidos</p>`;
+  return h;
+}
+function ordem(i){let t=(i+1)*2654435761+55>>>0;const rnd=()=>{t+=0x6D2B79F5;let x=t;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296};const a=[0,1,2,3,4];for(let k=4;k>0;k--){const j=Math.floor(rnd()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function resp(k){if(S.q[qi])return;S.q[qi]={esc:k,ok:k===QS[qi].r};try{navigator.vibrate&&navigator.vibrate(k===QS[qi].r?60:[80,60,80])}catch(e){};save();render()}
+function refazer(){S.q={};qi=0;save();render()}
+function revisao(){
+  return `<div class="card"><span class="tag">Resumo de bolso</span><h2>⚡ Revise em 5 minutos</h2><p style="color:var(--cinza)">Leia antes de dormir e de manhã, antes da prova.</p><ul>${BOLSO.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="card chk"><span class="tag">Checklist</span><h2>Eu já sei…</h2>${CHK.map((t,i)=>`<label><input type="checkbox" ${S.chk[i]?"checked":""} onchange="S.chk[${i}]=this.checked;save()">${t}</label>`).join("")}</div>`;
+}
+function render(){
+  const V={estudar,cartoes,exercicios,revisao};
+  $("app").innerHTML=V[aba]()+FOOT;prog();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{aba=b.dataset.t;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("on",x===b));flipOn=false;render();window.scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>

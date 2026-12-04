@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Recuperação de História – Kauã</title>
+<meta name="theme-color" content="#111827">
+<style>
+:root{--ciano:#22d3ee;--roxo:#7c3aed;--lima:#a3e635;--fundo:#0b0f1a;--texto:#e6edf3;--cinza:#94a3b8;--verde:#22c55e;--vermelho:#ef4444;--card:#151b2b;--linha:#26304a;--suave:#1d2538}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+header{background:linear-gradient(135deg,#111827,#1e1b4b 60%,#312e81);padding:14px 16px;position:sticky;top:0;z-index:5;border-bottom:1px solid #3b3f8f}
+header h1{margin:0;font-size:17px}header .sub{font-size:12.5px;color:#c7d2fe}
+.bar{height:6px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:10px;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--ciano),var(--lima));transition:width .4s}
+main{max-width:720px;margin:0 auto;padding:16px 14px 110px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+h2{font-size:20px;margin:4px 0 10px}h3{font-size:16px;margin:16px 0 8px;color:var(--ciano)}
+p{margin:0 0 10px}b{color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:#3a2a05;color:#fbbf24;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 12px}th,td{border-bottom:1px solid var(--linha);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--ciano);font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+.tbl{overflow-x:auto}
+ul{padding-left:20px;margin:6px 0 10px}li{margin-bottom:6px}
+.eq{background:#0b0f1a;border:1px solid var(--linha);border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:15.5px;color:var(--lima);margin:8px 0 12px}
+.dica{background:rgba(163,230,53,.1);border-left:4px solid var(--lima);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.acc{border:1px solid var(--linha);border-radius:14px;margin-bottom:12px;overflow:hidden;background:var(--card)}
+.acc>button{width:100%;text-align:left;background:none;border:0;color:var(--texto);font:inherit;font-weight:800;font-size:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.acc .body{display:none;padding:0 16px 16px}.acc.on .body{display:block}.acc .seta{transition:transform .2s}.acc.on .seta{transform:rotate(90deg)}
+.ok{font-size:12px;color:var(--lima);margin-left:8px}
+.btn{border:0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.btn.y{background:var(--lima);color:#0b0f1a;width:100%}.btn.s{background:var(--suave);color:var(--ciano);border:1px solid var(--linha)}.btn.p{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0f1424;border-top:1px solid var(--linha);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
+.nav button{flex:1;background:none;border:0;color:var(--cinza);font:inherit;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
+.nav button span{font-size:22px}.nav button.on{color:var(--lima)}
+.flip{perspective:1000px;height:300px;margin:6px 0 14px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .v{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;border:1px solid var(--linha)}
+.flip .f{background:linear-gradient(135deg,#1e1b4b,#151b2b);font-size:21px;font-weight:800}
+.flip .v{background:linear-gradient(135deg,#0e2a36,#151b2b);transform:rotateY(180deg);font-size:16.5px}
+.flip small{display:block;margin-top:14px;font-size:12px;color:var(--cinza);font-weight:600}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.q{font-size:15.5px;font-weight:700;margin-bottom:12px}
+.alt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--linha);background:var(--suave);border-radius:12px;padding:12px;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;margin-bottom:10px}
+.alt .l{flex:0 0 30px;height:30px;border-radius:50%;background:#0b0f1a;border:1px solid var(--linha);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ciano)}
+.alt.c{border-color:var(--verde);background:#0b2a1a}.alt.c .l{background:var(--verde);color:#fff}
+.alt.e{border-color:var(--vermelho);background:#2e0f12}.alt.e .l{background:var(--vermelho);color:#fff}
+.exp{border-radius:12px;padding:12px;font-size:14.5px;margin-top:4px}.exp.c{background:rgba(34,197,94,.12);border:1px solid #166534}.exp.e{background:rgba(239,68,68,.12);border:1px solid #7f1d1d}
+.big{font-size:56px;font-weight:900;background:linear-gradient(90deg,var(--ciano),var(--lima));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;text-align:center;margin:10px 0}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--linha);font-size:15px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#a3e635;flex:none;margin-top:1px}
+.autora{text-align:center;font-size:12.5px;color:var(--cinza);margin:24px 0 8px;line-height:1.7}.autora b{color:var(--ciano)}.autora a{color:var(--ciano);text-decoration:none;font-weight:700}
+.hidden{display:none!important}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;background:var(--suave);border:1px solid var(--linha);color:var(--cinza);margin:0 4px 6px 0}
+</style>
+</head>
+<body>
+<header><h1>🏛️ Recuperação de História · Kauã</h1><div class="sub" id="sub">Exploração do interior do Brasil · Bandeirantes</div><div class="bar"><div id="prog"></div></div></header>
+<main id="app"></main>
+<div class="nav">
+ <button data-t="estudar" class="on"><span>📖</span>Estudar</button>
+ <button data-t="cartoes"><span>🃏</span>Cartões</button>
+ <button data-t="exercicios"><span>✍️</span>Exercícios</button>
+ <button data-t="revisao"><span>⚡</span>Revisão</button>
+</div>
+<script>
+const KEY="rec-historia-kaua-v1";
+let S={lidas:{},q:{},chk:{},card:0};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};prog()};
+const $=id=>document.getElementById(id);
+const FOOT=`<div class="autora">Elaborado por <b>Dra. Gleyce Santana</b> · OAB/GO 43.167<br>Advogada especialista em Licitações Públicas<br><a href="https://instagram.com/dragleyce.licitacoes" target="_blank">📷 @dragleyce.licitacoes</a></div>`;
+
+const PARTES=[
+{id:"contexto",t:"1. Contexto: por que ir para o interior?",tempo:"25 min",h:`
+<p>Nos primeiros 100 anos, os portugueses ficaram quase só no <b>litoral</b>, onde estavam os engenhos de açúcar. A partir do século XVII, a ocupação avançou para o <b>interior</b> (o "sertão"), e o território do Brasil cresceu muito.</p>
+<h3>O Tratado de Tordesilhas (1494)</h3>
+<p>Dividia as terras entre Portugal (a leste de uma linha imaginária) e Espanha (a oeste). Boa parte do atual Centro-Oeste, do Sul e da Amazônia ficava do lado <b>espanhol</b>. A expansão para o interior <b>ultrapassou essa linha</b>.</p>
+<h3>A União Ibérica (1580–1640)</h3>
+<p>Nesse período, Portugal e Espanha tiveram o <b>mesmo rei</b>. Na prática, a linha de Tordesilhas deixou de ter importância, o que facilitou o avanço dos colonos para o oeste.</p>
+<h3>Por que São Paulo?</h3>
+<ul><li>A vila de São Paulo ficava no planalto, longe do litoral açucareiro, e era <b>pobre</b>.</li>
+<li>Seus moradores buscavam riqueza no interior: <b>indígenas para escravizar</b> e <b>metais preciosos</b>.</li>
+<li>Os rios do planalto, como o <b>Tietê</b>, correm para o interior e serviam de caminho.</li>
+<li>Muitos bandeirantes eram <b>mamelucos</b> (filhos de europeus com indígenas), conheciam técnicas indígenas de sobrevivência na mata e falavam a <b>língua geral</b>, de base tupi.</li></ul>`},
+{id:"bandeiras",t:"2. Os tipos de bandeiras",tempo:"35 min",h:`
+<p><b>Bandeiras</b> eram expedições particulares, saídas principalmente de São Paulo, que entravam pelo sertão por meses ou anos. <b>Entradas</b> eram as expedições oficiais, organizadas pelo governo.</p>
+<div class="tbl"><table><tr><th>Tipo</th><th>Objetivo</th><th>Destaques</th></tr>
+<tr><td><b>Apresamento</b></td><td>Capturar indígenas para vendê-los como escravizados</td><td>Ataques às <b>missões jesuíticas</b> (reduções do Guairá, no atual Paraná, por volta de 1628–1632). Antônio Raposo Tavares</td></tr>
+<tr><td><b>Prospecção</b></td><td>Procurar ouro e pedras preciosas</td><td>Fernão Dias Paes, o "caçador de esmeraldas"; Borba Gato; Bartolomeu Bueno da Silva, o <b>Anhanguera</b></td></tr>
+<tr><td><b>Sertanismo de contrato</b></td><td>Contratados por autoridades e senhores para combater indígenas rebelados e quilombos</td><td><b>Domingos Jorge Velho</b>, que comandou a destruição do <b>Quilombo dos Palmares</b> (1694–1695)</td></tr></table></div>
+<h3>Por que atacar as missões?</h3>
+<p>Nas missões, os jesuítas reuniam milhares de indígenas já acostumados ao trabalho agrícola. Para os bandeirantes, eram presas "valiosas". Os ataques destruíram missões e levaram os jesuítas a armar os indígenas para se defender.</p>
+<h3>Monções (século XVIII)</h3>
+<p>Expedições <b>pelos rios</b>, saindo de São Paulo pelo Tietê, levando pessoas e mercadorias para as minas de <b>Cuiabá (Mato Grosso)</b>.</p>`},
+{id:"ouro",t:"3. A descoberta do ouro e suas consequências",tempo:"30 min",h:`
+<ul><li>No fim do século XVII (década de 1690), bandeirantes encontraram <b>ouro em Minas Gerais</b>.</li>
+<li>Depois vieram descobertas em <b>Mato Grosso (Cuiabá)</b> e em <b>Goiás</b>, onde o Anhanguera encontrou ouro na década de 1720. Daí surgiu Vila Boa, a atual Cidade de Goiás.</li>
+<li>Começou uma <b>corrida do ouro</b>: milhares de pessoas vieram de Portugal e de outras capitanias.</li></ul>
+<h3>Guerra dos Emboabas (1707–1709)</h3>
+<p>Conflito em Minas entre os <b>paulistas</b>, que se diziam donos das minas por tê-las descoberto, e os <b>emboabas</b>, como eram chamados os forasteiros (portugueses e gente de outras capitanias). Os emboabas venceram e a Coroa passou a controlar mais a região.</p>
+<h3>Consequências</h3>
+<ul><li>Ocupação do interior, com vilas e estradas.</li>
+<li>Portugal cobrava o <b>quinto</b> (20% do ouro).</li>
+<li>O eixo econômico foi do Nordeste para o Sudeste, e a capital passou de Salvador para o <b>Rio de Janeiro (1763)</b>.</li>
+<li>Aumento do tráfico de africanos escravizados para as minas.</li></ul>`},
+{id:"outras",t:"4. Outras formas de ocupar o interior",tempo:"25 min",h:`
+<p>Os bandeirantes não foram os únicos. O interior também foi ocupado por:</p>
+<div class="tbl"><table><tr><th>Atividade</th><th>Onde</th><th>Como</th></tr>
+<tr><td><b>Pecuária (gado)</b></td><td>Sertão nordestino, vale do rio São Francisco ("rio dos currais") e Sul</td><td>O gado foi afastado do litoral para não destruir a cana; as fazendas avançaram para o interior</td></tr>
+<tr><td><b>Missões jesuíticas</b></td><td>Amazônia e Sul</td><td>Aldeamentos de indígenas para catequese e trabalho</td></tr>
+<tr><td><b>Drogas do sertão</b></td><td>Amazônia</td><td>Coleta de cacau, cravo, canela, guaraná e plantas medicinais, com trabalho indígena</td></tr>
+<tr><td><b>Fortes militares</b></td><td>Amazônia e fronteiras</td><td>Garantir a posse do território</td></tr></table></div>
+<h3>O Tratado de Madri (1750)</h3>
+<ul><li>Substituiu Tordesilhas e redesenhou as fronteiras entre as terras portuguesas e espanholas na América.</li>
+<li>Usou o princípio do <b>uti possidetis</b>: <b>quem ocupa, tem direito à terra</b>. Como os luso-brasileiros já tinham ocupado o interior, Portugal ficou com essas áreas.</li>
+<li>O negociador foi o diplomata <b>Alexandre de Gusmão</b>, nascido no Brasil.</li>
+<li>As fronteiras ficaram parecidas com as do Brasil atual.</li></ul>`},
+{id:"memoria",t:"5. Heróis ou vilões? A memória dos bandeirantes",tempo:"20 min",h:`
+<p>Esse é um tema muito cobrado: a forma como a história dos bandeirantes é contada mudou com o tempo.</p>
+<div class="tbl"><table><tr><th>Visão tradicional</th><th>Visão crítica (atual)</th></tr>
+<tr><td>Heróis corajosos que "desbravaram" o sertão e ampliaram o território do Brasil</td><td>Responsáveis pela escravização e morte de milhares de indígenas e pela destruição de quilombos</td></tr>
+<tr><td>Construída principalmente em São Paulo nos séculos XIX e XX (monumentos, nomes de ruas e rodovias)</td><td>Valoriza o ponto de vista dos indígenas e dos africanos</td></tr></table></div>
+<ul><li>Exemplos da visão heroica: o <b>Monumento às Bandeiras</b> e a <b>estátua de Borba Gato</b>, em São Paulo, e rodovias com nomes de bandeirantes.</li>
+<li>Em 2021, a estátua de Borba Gato foi incendiada num protesto, o que reacendeu o debate sobre <b>quem merece homenagem</b>.</li>
+<li>Os historiadores destacam que os dois lados fazem parte da história: o bandeirismo <b>ampliou o território</b> e também foi <b>violento</b>.</li></ul>
+<div class="dica">✍️ Se a prova pedir opinião ou análise, mostre os <b>dois lados</b>: expansão territorial e descoberta do ouro, mas também escravização indígena e destruição de Palmares.</div>`}
+];
+
+const CARDS=[
+["Tratado de Tordesilhas (1494)","Linha que dividia as terras entre Portugal (leste) e Espanha (oeste)."],
+["União Ibérica (1580–1640)","Portugal e Espanha com o mesmo rei; facilitou o avanço para o oeste."],
+["De onde saíam as bandeiras?","Principalmente de São Paulo, vila pobre do planalto."],
+["Bandeira x entrada","Bandeira: expedição particular. Entrada: expedição oficial do governo."],
+["Mamelucos","Filhos de europeus com indígenas; muitos bandeirantes eram mamelucos."],
+["Língua geral","Língua de base tupi falada pelos bandeirantes."],
+["Bandeira de apresamento","Capturar indígenas para escravizar."],
+["Por que atacar as missões jesuíticas?","Reuniam muitos indígenas já acostumados ao trabalho agrícola."],
+["Antônio Raposo Tavares","Bandeirante de apresamento; atacou missões jesuíticas."],
+["Bandeira de prospecção","Procurar ouro e pedras preciosas."],
+["Fernão Dias Paes","O \"caçador de esmeraldas\"."],
+["Anhanguera","Bartolomeu Bueno da Silva; achou ouro em Goiás (década de 1720)."],
+["Sertanismo de contrato","Bandeirantes contratados para combater indígenas e quilombos."],
+["Domingos Jorge Velho","Comandou a destruição do Quilombo dos Palmares (1694–1695)."],
+["Monções","Expedições pelos rios (Tietê) até as minas de Cuiabá, no século XVIII."],
+["Ouro em Minas Gerais","Descoberto na década de 1690 por bandeirantes."],
+["Guerra dos Emboabas (1707–1709)","Paulistas x forasteiros (emboabas) pelo controle das minas."],
+["Rio dos currais","Rio São Francisco, por onde a pecuária avançou."],
+["Drogas do sertão","Cacau, cravo, canela, guaraná coletados na Amazônia."],
+["Tratado de Madri (1750)","Uti possidetis: quem ocupa, possui. Negociado por Alexandre de Gusmão."],
+["Visão crítica dos bandeirantes","Escravização e morte de indígenas e destruição de quilombos."]
+];
+
+const QS=[
+{p:"O Tratado de Tordesilhas (1494):",a:["definiu as fronteiras atuais do Brasil","dividiu as terras entre Portugal e Espanha por uma linha imaginária","criou as capitanias hereditárias","acabou com a escravidão indígena","foi assinado pelos bandeirantes"],r:1,e:"Tordesilhas dividiu as terras descobertas: a leste da linha para Portugal, a oeste para a Espanha."},
+{p:"A União Ibérica (1580–1640) favoreceu a expansão para o interior porque:",a:["Portugal e Espanha ficaram sob o mesmo rei e a linha de Tordesilhas perdeu importância","os espanhóis expulsaram os portugueses","os jesuítas proibiram as bandeiras","o ouro foi descoberto em Portugal","o Brasil ficou independente"],r:0,e:"Com o mesmo rei para os dois reinos, a divisão de Tordesilhas deixou de ser respeitada na prática."},
+{p:"As bandeiras partiam principalmente de:",a:["Salvador","Recife","São Paulo","Rio de Janeiro","Belém"],r:2,e:"A vila de São Paulo, pobre e no planalto, foi o principal ponto de partida, usando rios como o Tietê."},
+{p:"A diferença entre entradas e bandeiras é que:",a:["as entradas eram oficiais (do governo) e as bandeiras eram particulares","as bandeiras eram oficiais e as entradas, particulares","as entradas iam para o litoral","as bandeiras eram feitas por jesuítas","não havia diferença"],r:0,e:"Entradas eram organizadas pelo governo; bandeiras, por particulares, principalmente paulistas."},
+{p:"As bandeiras de apresamento tinham como objetivo principal:",a:["procurar ouro","capturar indígenas para escravizá-los","fundar missões","combater os holandeses","plantar cana-de-açúcar"],r:1,e:"Apresamento = captura de indígenas, que eram vendidos como mão de obra escravizada."},
+{p:"Os bandeirantes atacavam as missões jesuíticas, como as do Guairá, porque:",a:["queriam se converter ao catolicismo","as missões reuniam muitos indígenas acostumados ao trabalho agrícola","as missões tinham ouro","os jesuítas eram espanhóis inimigos de guerra","queriam proteger os indígenas"],r:1,e:"As missões concentravam milhares de indígenas já habituados ao trabalho, o que as tornava alvo dos caçadores de escravos."},
+{p:"As bandeiras de prospecção procuravam:",a:["indígenas","ouro e pedras preciosas","quilombos","especiarias no litoral","terras para cana"],r:1,e:"Prospecção = busca de metais e pedras preciosas, como fizeram Fernão Dias e o Anhanguera."},
+{p:"Fernão Dias Paes ficou conhecido como:",a:["o caçador de esmeraldas","o Anhanguera","o destruidor de Palmares","o fundador de Salvador","o negociador do Tratado de Madri"],r:0,e:"Fernão Dias Paes liderou uma grande expedição em busca de esmeraldas e ficou conhecido como o caçador de esmeraldas."},
+{p:"O bandeirante que encontrou ouro em Goiás, na década de 1720, foi:",a:["Domingos Jorge Velho","Raposo Tavares","Bartolomeu Bueno da Silva, o Anhanguera","Alexandre de Gusmão","Borba Gato"],r:2,e:"O Anhanguera (Bartolomeu Bueno da Silva) encontrou ouro em Goiás; surgiu Vila Boa, atual Cidade de Goiás."},
+{p:"O sertanismo de contrato consistia em:",a:["contratar bandeirantes para combater indígenas rebelados e quilombos","contratar jesuítas para catequizar","contratar africanos assalariados","comprar terras da Espanha","plantar café no interior"],r:0,e:"Autoridades e senhores contratavam bandeirantes para lutar contra indígenas e quilombos."},
+{p:"O Quilombo dos Palmares foi destruído em 1694–1695 por tropas comandadas pelo bandeirante:",a:["Fernão Dias","Domingos Jorge Velho","Anhanguera","Raposo Tavares","Borba Gato"],r:1,e:"Domingos Jorge Velho foi contratado para destruir Palmares, um exemplo de sertanismo de contrato."},
+{p:"As monções, no século XVIII, eram:",a:["ventos que traziam navios da África","expedições pelos rios levando pessoas e mercadorias às minas de Cuiabá","missões jesuíticas na Amazônia","revoltas contra o quinto","feiras de gado no Nordeste"],r:1,e:"As monções eram expedições fluviais, saindo pelo rio Tietê, que abasteciam as minas de Mato Grosso."},
+{p:"A Guerra dos Emboabas (1707–1709) foi um conflito entre:",a:["portugueses e holandeses","paulistas e forasteiros pelo controle das minas","indígenas e jesuítas","Brasil e Espanha","escravizados e senhores de engenho"],r:1,e:"Os paulistas, descobridores das minas, lutaram contra os emboabas (forasteiros). Os emboabas venceram."},
+{p:"Uma consequência da descoberta do ouro foi:",a:["a mudança da capital de Salvador para o Rio de Janeiro","o fim da escravidão","a independência do Brasil","o abandono do interior","o fim do Tratado de Tordesilhas em 1500"],r:0,e:"O centro econômico foi para o Sudeste e, em 1763, a capital passou de Salvador para o Rio de Janeiro."},
+{p:"O rio São Francisco ficou conhecido como \"rio dos currais\" porque:",a:["por ele avançou a criação de gado para o interior","nele foi encontrado ouro","era usado pelas monções","nele ficavam as missões jesuíticas","separava Portugal e Espanha"],r:0,e:"A pecuária avançou pelo vale do São Francisco, ocupando o sertão nordestino."},
+{p:"As \"drogas do sertão\", coletadas na Amazônia, eram:",a:["metais preciosos","cacau, cravo, canela, guaraná e plantas medicinais","cana-de-açúcar e café","gado e couro","escravizados africanos"],r:1,e:"Drogas do sertão eram produtos da floresta, como cacau, cravo, canela e guaraná, coletados com trabalho indígena."},
+{p:"O Tratado de Madri (1750) se baseou no princípio do uti possidetis, que significa:",a:["a terra pertence à Igreja","quem ocupa a terra tem direito a ela","as terras são divididas por uma linha reta","a terra pertence aos indígenas","quem descobre primeiro é o dono"],r:1,e:"Uti possidetis: quem ocupa, possui. Como os luso-brasileiros ocupavam o interior, Portugal ficou com essas terras."},
+{p:"O diplomata nascido no Brasil que negociou o Tratado de Madri foi:",a:["Alexandre de Gusmão","Fernão Dias","Raposo Tavares","Tomé de Sousa","Domingos Jorge Velho"],r:0,e:"Alexandre de Gusmão defendeu o uti possidetis e garantiu a Portugal as terras ocupadas no interior."},
+{p:"A visão crítica atual sobre os bandeirantes destaca que eles:",a:["foram apenas heróis","também escravizaram e mataram indígenas e destruíram quilombos","nunca saíram de São Paulo","defenderam os indígenas","proibiram a escravidão"],r:1,e:"Hoje os historiadores reconhecem a expansão territorial, mas também a violência contra indígenas e africanos."},
+{p:"O incêndio da estátua de Borba Gato, em São Paulo, em 2021, reacendeu o debate sobre:",a:["o preço do ouro","quem deve ser homenageado em monumentos públicos","a construção de rodovias","o Tratado de Tordesilhas","a criação de gado"],r:1,e:"O protesto levantou a discussão sobre homenagear personagens ligados à escravização de indígenas."}
+];
+
+const BOLSO=["<b>Tordesilhas (1494)</b>: linha Portugal x Espanha. A expansão ultrapassou a linha.","<b>União Ibérica (1580–1640)</b>: mesmo rei, a linha perdeu importância.","Bandeiras saíam de <b>São Paulo</b> (pobre, planalto, rio Tietê). <b>Entradas</b> = oficiais.","<b>Apresamento</b>: capturar indígenas; ataques às missões (Raposo Tavares).","<b>Prospecção</b>: ouro e pedras (Fernão Dias, caçador de esmeraldas; Anhanguera em Goiás).","<b>Sertanismo de contrato</b>: combater indígenas e quilombos (Domingos Jorge Velho destruiu Palmares).","<b>Monções</b>: expedições fluviais até Cuiabá.","Ouro em Minas (década de 1690) → <b>Guerra dos Emboabas</b> (1707–1709), quinto, capital no Rio (1763).","Interior também ocupado pela <b>pecuária</b> (rio dos currais), <b>missões</b> e <b>drogas do sertão</b>.","<b>Tratado de Madri (1750)</b>: uti possidetis, Alexandre de Gusmão.","Memória: <b>heróis</b> (visão tradicional) x <b>violência</b> contra indígenas e quilombos (visão crítica)."];
+const CHK=["Explico o Tratado de Tordesilhas e a União Ibérica","Sei por que as bandeiras saíam de São Paulo","Diferencio entradas e bandeiras","Sei os três tipos de bandeiras e um nome de cada","Explico por que as missões eram atacadas","Sei o que foram as monções","Sei as consequências da descoberta do ouro","Sei o que foi a Guerra dos Emboabas","Conheço as outras formas de ocupação do interior","Explico o Tratado de Madri e o uti possidetis","Apresento as duas visões sobre os bandeirantes"];
+
+function prog(){
+  const tot=PARTES.length+QS.length+CHK.length;
+  const feito=Object.keys(S.lidas).length+Object.keys(S.q).length+Object.values(S.chk).filter(Boolean).length;
+  $("prog").style.width=Math.round(feito/tot*100)+"%";
+  $("sub").textContent=`Progresso: ${Math.round(feito/tot*100)}% · ${Object.values(S.q).filter(x=>x.ok).length}/${QS.length} exercícios certos`;
+}
+let aba="estudar",qi=0,flipOn=false;
+function estudar(){
+  return `<div class="card"><span class="tag">Plano de estudo</span><h2>Olá, Kauã! 👋</h2><p>Revisão para a <b>prova de recuperação de História (10/12)</b> sobre a <b>exploração do interior do Brasil e os bandeirantes</b>, como está na lista da escola. Estude na ordem e use a aba ⚡ Revisão antes da prova. Toque para abrir.</p>
+  <span class="pill">⏱ ~2h15 no total</span><span class="pill">📖 5 partes</span><span class="pill">✍️ 20 exercícios</span></div>`+
+  PARTES.map((p,i)=>`<div class="acc" id="acc-${p.id}"><button onclick="abrir('${p.id}')"><span>${p.t}${S.lidas[p.id]?'<span class="ok">✓ lido</span>':''}</span><span class="seta">›</span></button><div class="body">
+   <p style="color:var(--cinza);font-size:13px">⏱ ${p.tempo}</p>${p.h}
+   <button class="btn y" style="margin-top:8px" onclick="lido('${p.id}')">${S.lidas[p.id]?"✓ Parte concluída":"Terminei esta parte ✓"}</button></div></div>`).join("")+
+  `<div class="card"><p style="margin:0">Depois de ler, vá em <b>🃏 Cartões</b> para memorizar e em <b>✍️ Exercícios</b> para treinar.</p></div>`;
+}
+function abrir(id){const el=$("acc-"+id);el.classList.toggle("on")}
+function lido(id){S.lidas[id]=1;save();render();setTimeout(()=>{const n=PARTES.findIndex(p=>p.id===id)+1;if(PARTES[n])$("acc-"+PARTES[n].id).classList.add("on")},50)}
+function cartoes(){
+  const i=S.card%CARDS.length,c=CARDS[i];
+  return `<div class="card"><span class="tag">Cartões de memória</span><p style="margin:0">Leia a frente, tente lembrar a resposta e toque no cartão para virar.</p></div>
+  <div class="flip ${flipOn?'on':''}" onclick="virar()"><div class="in"><div class="f">${c[0]}<small>Toque para ver a resposta · ${i+1} de ${CARDS.length}</small></div><div class="v">${c[1]}<small>Toque para voltar</small></div></div></div>
+  <div class="row"><button class="btn s" onclick="mudar(-1)">‹ Anterior</button><button class="btn p" onclick="mudar(1)">Próximo ›</button></div>
+  <button class="btn s" style="width:100%;margin-top:10px" onclick="embaralhar()">🔀 Embaralhar</button>`;
+}
+function virar(){flipOn=!flipOn;document.querySelector(".flip").classList.toggle("on",flipOn)}
+function mudar(d){flipOn=false;S.card=(S.card+d+CARDS.length)%CARDS.length;save();render()}
+function embaralhar(){for(let i=CARDS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[CARDS[i],CARDS[j]]=[CARDS[j],CARDS[i]]}S.card=0;flipOn=false;save();render()}
+function exercicios(){
+  const feitos=Object.keys(S.q).length,cert=Object.values(S.q).filter(x=>x.ok).length;
+  if(qi>=QS.length){
+    const pct=Math.round(cert/QS.length*100);
+    return `<div class="card" style="text-align:center"><span class="tag">Resultado</span><div class="big">${cert}/${QS.length}</div><p><b>${pct>=80?"Excelente, Kauã! Pronto para a recuperação de História 🚀":pct>=60?"Bom! Revise os que errou 💪":"Releia os resumos e tente de novo 📚"}</b></p>
+    <button class="btn y" onclick="refazer()">Refazer exercícios</button><button class="btn s" style="width:100%;margin-top:8px" onclick="qi=0;render()">Ver as questões de novo</button></div>`;
+  }
+  const q=QS[qi],r=S.q[qi];
+  let h=`<div class="card"><span class="tag">Exercício ${qi+1} de ${QS.length}</span><div class="q">${q.p}</div>`+
+  ordem(qi).map((k,pos)=>{let c="";if(r){if(k===q.r)c="c";else if(k===r.esc)c="e"}return `<button class="alt ${c}" onclick="resp(${k})"><span class="l">${"ABCDE"[pos]}</span><span>${q.a[k]}</span></button>`}).join("");
+  if(r)h+=`<div class="exp ${r.ok?'c':'e'}"><b>${r.ok?"✅ Acertou!":"❌ Não foi dessa vez. Resposta: "+"ABCDE"[ordem(qi).indexOf(q.r)]}</b><br>${q.e}</div>`;
+  h+=`</div><div class="row"><button class="btn s" onclick="qi=Math.max(0,qi-1);render()" ${qi===0?"disabled":""}>‹ Voltar</button><button class="btn p" onclick="qi++;render()">${qi===QS.length-1?"Ver resultado":"Próximo ›"}</button></div>
+  <p style="text-align:center;color:var(--cinza);font-size:13px;margin-top:10px">${cert} certos de ${feitos} respondidos</p>`;
+  return h;
+}
+function ordem(i){let t=(i+1)*2654435761+55>>>0;const rnd=()=>{t+=0x6D2B79F5;let x=t;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296};const a=[0,1,2,3,4];for(let k=4;k>0;k--){const j=Math.floor(rnd()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function resp(k){if(S.q[qi])return;S.q[qi]={esc:k,ok:k===QS[qi].r};try{navigator.vibrate&&navigator.vibrate(k===QS[qi].r?60:[80,60,80])}catch(e){};save();render()}
+function refazer(){S.q={};qi=0;save();render()}
+function revisao(){
+  return `<div class="card"><span class="tag">Resumo de bolso</span><h2>⚡ Revise em 5 minutos</h2><p style="color:var(--cinza)">Leia antes de dormir e de manhã, antes da prova.</p><ul>${BOLSO.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="card chk"><span class="tag">Checklist</span><h2>Eu já sei…</h2>${CHK.map((t,i)=>`<label><input type="checkbox" ${S.chk[i]?"checked":""} onchange="S.chk[${i}]=this.checked;save()">${t}</label>`).join("")}</div>`;
+}
+function render(){
+  const V={estudar,cartoes,exercicios,revisao};
+  $("app").innerHTML=V[aba]()+FOOT;prog();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{aba=b.dataset.t;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("on",x===b));flipOn=false;render();window.scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>

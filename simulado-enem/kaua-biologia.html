@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Recuperação de Biologia – Kauã</title>
+<meta name="theme-color" content="#111827">
+<style>
+:root{--ciano:#22d3ee;--roxo:#7c3aed;--lima:#a3e635;--fundo:#0b0f1a;--texto:#e6edf3;--cinza:#94a3b8;--verde:#22c55e;--vermelho:#ef4444;--card:#151b2b;--linha:#26304a;--suave:#1d2538}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+header{background:linear-gradient(135deg,#111827,#1e1b4b 60%,#312e81);padding:14px 16px;position:sticky;top:0;z-index:5;border-bottom:1px solid #3b3f8f}
+header h1{margin:0;font-size:17px}header .sub{font-size:12.5px;color:#c7d2fe}
+.bar{height:6px;background:rgba(255,255,255,.18);border-radius:4px;margin-top:10px;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--ciano),var(--lima));transition:width .4s}
+main{max-width:720px;margin:0 auto;padding:16px 14px 110px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+h2{font-size:20px;margin:4px 0 10px}h3{font-size:16px;margin:16px 0 8px;color:var(--ciano)}
+p{margin:0 0 10px}b{color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:#0b3320;color:#34d399;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 12px}th,td{border-bottom:1px solid var(--linha);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--ciano);font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+.tbl{overflow-x:auto}
+ul{padding-left:20px;margin:6px 0 10px}li{margin-bottom:6px}
+.eq{background:#0b0f1a;border:1px solid var(--linha);border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:15.5px;color:var(--lima);margin:8px 0 12px}
+.dica{background:rgba(163,230,53,.1);border-left:4px solid var(--lima);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.acc{border:1px solid var(--linha);border-radius:14px;margin-bottom:12px;overflow:hidden;background:var(--card)}
+.acc>button{width:100%;text-align:left;background:none;border:0;color:var(--texto);font:inherit;font-weight:800;font-size:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.acc .body{display:none;padding:0 16px 16px}.acc.on .body{display:block}.acc .seta{transition:transform .2s}.acc.on .seta{transform:rotate(90deg)}
+.ok{font-size:12px;color:var(--lima);margin-left:8px}
+.btn{border:0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.btn.y{background:var(--lima);color:#0b0f1a;width:100%}.btn.s{background:var(--suave);color:var(--ciano);border:1px solid var(--linha)}.btn.p{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0f1424;border-top:1px solid var(--linha);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
+.nav button{flex:1;background:none;border:0;color:var(--cinza);font:inherit;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
+.nav button span{font-size:22px}.nav button.on{color:var(--lima)}
+.flip{perspective:1000px;height:300px;margin:6px 0 14px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .v{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;border:1px solid var(--linha)}
+.flip .f{background:linear-gradient(135deg,#1e1b4b,#151b2b);font-size:21px;font-weight:800}
+.flip .v{background:linear-gradient(135deg,#0e2a36,#151b2b);transform:rotateY(180deg);font-size:16.5px}
+.flip small{display:block;margin-top:14px;font-size:12px;color:var(--cinza);font-weight:600}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.q{font-size:15.5px;font-weight:700;margin-bottom:12px}
+.alt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--linha);background:var(--suave);border-radius:12px;padding:12px;font-size:15px;color:var(--texto);cursor:pointer;font-family:inherit;margin-bottom:10px}
+.alt .l{flex:0 0 30px;height:30px;border-radius:50%;background:#0b0f1a;border:1px solid var(--linha);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ciano)}
+.alt.c{border-color:var(--verde);background:#0b2a1a}.alt.c .l{background:var(--verde);color:#fff}
+.alt.e{border-color:var(--vermelho);background:#2e0f12}.alt.e .l{background:var(--vermelho);color:#fff}
+.exp{border-radius:12px;padding:12px;font-size:14.5px;margin-top:4px}.exp.c{background:rgba(34,197,94,.12);border:1px solid #166534}.exp.e{background:rgba(239,68,68,.12);border:1px solid #7f1d1d}
+.big{font-size:56px;font-weight:900;background:linear-gradient(90deg,var(--ciano),var(--lima));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;text-align:center;margin:10px 0}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--linha);font-size:15px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#a3e635;flex:none;margin-top:1px}
+.autora{text-align:center;font-size:12.5px;color:var(--cinza);margin:24px 0 8px;line-height:1.7}.autora b{color:var(--ciano)}.autora a{color:var(--ciano);text-decoration:none;font-weight:700}
+.hidden{display:none!important}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;background:var(--suave);border:1px solid var(--linha);color:var(--cinza);margin:0 4px 6px 0}
+</style>
+</head>
+<body>
+<header><h1>🧬 Recuperação de Biologia · Kauã</h1><div class="sub" id="sub">Divisão celular · Vírus · Viroses · Bactérias · Bacterioses</div><div class="bar"><div id="prog"></div></div></header>
+<main id="app"></main>
+<div class="nav">
+ <button data-t="estudar" class="on"><span>📖</span>Estudar</button>
+ <button data-t="cartoes"><span>🃏</span>Cartões</button>
+ <button data-t="exercicios"><span>✍️</span>Exercícios</button>
+ <button data-t="revisao"><span>⚡</span>Revisão</button>
+</div>
+<script>
+const KEY="rec-biologia-kaua-v1";
+let S={lidas:{},q:{},chk:{},card:0};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};prog()};
+const $=id=>document.getElementById(id);
+const FOOT=`<div class="autora">Elaborado por <b>Dra. Gleyce Santana</b> · OAB/GO 43.167<br>Advogada especialista em Licitações Públicas<br><a href="https://instagram.com/dragleyce.licitacoes" target="_blank">📷 @dragleyce.licitacoes</a></div>`;
+
+const PARTES=[
+{id:"ciclo",t:"1. Ciclo celular e mitose",tempo:"35 min",h:`
+<p>As células se dividem para o corpo <b>crescer</b>, <b>repor células mortas</b> e <b>cicatrizar</b> feridas. Existem dois tipos de divisão: <b>mitose</b> e <b>meiose</b>.</p>
+<h3>Ciclo celular</h3>
+<ul><li><b>Interfase:</b> a maior parte da vida da célula. Ela cresce e <b>duplica o DNA</b> (fases G1, S e G2; a duplicação acontece na fase <b>S</b>).</li>
+<li><b>Divisão:</b> mitose ou meiose.</li></ul>
+<h3>Fases da mitose (PMAT)</h3>
+<div class="tbl"><table><tr><th>Fase</th><th>O que acontece</th></tr>
+<tr><td><b>Prófase</b></td><td>Os cromossomos se condensam (ficam visíveis), a membrana do núcleo some e forma-se o fuso</td></tr>
+<tr><td><b>Metáfase</b></td><td>Cromossomos <b>alinhados no meio</b> da célula (placa equatorial). Melhor fase para ver e contar cromossomos</td></tr>
+<tr><td><b>Anáfase</b></td><td>As cromátides-irmãs se <b>separam</b> e vão para os polos</td></tr>
+<tr><td><b>Telófase</b></td><td>Núcleos se refazem e a célula se divide em duas (citocinese)</td></tr></table></div>
+<div class="dica">🧠 <b>PMAT</b>: <b>P</b>rófase, <b>M</b>etáfase (Meio), <b>A</b>náfase (Afastam), <b>T</b>elófase (Termina).</div>
+<h3>Resultado da mitose</h3>
+<p><b>1 célula → 2 células iguais</b>, com o mesmo número de cromossomos (2n → 2n). Nos humanos, 46 → 46.</p>
+<p><b>Câncer</b> = células que se dividem por mitose sem controle, formando tumores.</p>`},
+{id:"meiose",t:"2. Meiose",tempo:"25 min",h:`
+<p>A meiose forma os <b>gametas</b> (espermatozoides e óvulos) e reduz o número de cromossomos <b>pela metade</b>.</p>
+<div class="tbl"><table><tr><th></th><th>Mitose</th><th>Meiose</th></tr>
+<tr><td><b>Número de divisões</b></td><td>1</td><td>2 (meiose I e meiose II)</td></tr>
+<tr><td><b>Células formadas</b></td><td>2</td><td>4</td></tr>
+<tr><td><b>Cromossomos</b></td><td>Mantém (2n → 2n)</td><td>Reduz à metade (2n → n)</td></tr>
+<tr><td><b>Células-filhas</b></td><td>Iguais à mãe</td><td>Diferentes entre si</td></tr>
+<tr><td><b>Função</b></td><td>Crescimento, regeneração</td><td>Formar gametas, variabilidade</td></tr>
+<tr><td><b>Nos humanos</b></td><td>46 → 46</td><td>46 → 23</td></tr></table></div>
+<ul><li><b>Meiose I</b> é a <b>reducional</b>: separa os cromossomos homólogos e o número cai pela metade.</li>
+<li><b>Meiose II</b> é parecida com a mitose: separa as cromátides.</li>
+<li><b>Crossing-over</b> (permutação): na prófase I, cromossomos homólogos trocam pedaços. Isso aumenta a <b>variabilidade genética</b>, e é por isso que irmãos são diferentes.</li>
+<li>Na fecundação, gameta (n = 23) + gameta (n = 23) = zigoto (2n = 46).</li></ul>`},
+{id:"virus",t:"3. Vírus",tempo:"25 min",h:`
+<ul><li><b>Não têm célula</b> (são acelulares). São formados por uma cápsula de proteína (<b>capsídeo</b>) com material genético: <b>DNA ou RNA</b>. Alguns têm um envelope por fora.</li>
+<li>São <b>parasitas intracelulares obrigatórios</b>: só se reproduzem dentro de uma célula viva, usando a "fábrica" dela.</li>
+<li>Fora da célula não têm metabolismo. Por isso se discute se são seres vivos.</li>
+<li>Mudam muito (<b>mutações</b>), surgindo variantes. Por isso a vacina da gripe é anual.</li>
+<li><b>Bacteriófagos</b> são vírus que infectam bactérias.</li></ul>
+<h3>Retrovírus (HIV)</h3>
+<p>Têm RNA e usam a enzima <b>transcriptase reversa</b> para fabricar DNA a partir do RNA. O HIV ataca os <b>linfócitos T CD4</b>, células de defesa; sem tratamento, leva à <b>AIDS</b>.</p>
+<h3>Vacina, soro e antibiótico</h3>
+<ul><li><b>Vacina:</b> preventiva; o corpo produz os próprios anticorpos e memória (imunização ativa).</li>
+<li><b>Soro:</b> anticorpos prontos; ação rápida para tratamento (imunização passiva).</li>
+<li><b>Antibiótico não funciona contra vírus</b>, só contra bactérias.</li></ul>`},
+{id:"viroses",t:"4. Viroses: doenças causadas por vírus",tempo:"30 min",h:`
+<div class="tbl"><table><tr><th>Virose</th><th>Transmissão</th><th>Prevenção</th></tr>
+<tr><td><b>Gripe e COVID-19</b></td><td>Gotículas e ar</td><td>Vacina, máscara, lavar as mãos</td></tr>
+<tr><td><b>Dengue, zika e chikungunya</b></td><td>Picada do mosquito <i>Aedes aegypti</i></td><td>Eliminar água parada; vacina da dengue</td></tr>
+<tr><td><b>Febre amarela</b></td><td>Picada de mosquito</td><td>Vacina</td></tr>
+<tr><td><b>Sarampo, caxumba, rubéola</b></td><td>Ar e gotículas</td><td>Vacina tríplice viral</td></tr>
+<tr><td><b>Catapora</b></td><td>Ar e contato com as bolhas</td><td>Vacina</td></tr>
+<tr><td><b>Poliomielite</b> (paralisia infantil)</td><td>Água e alimentos contaminados</td><td>Vacina (gotinha)</td></tr>
+<tr><td><b>Hepatite A</b></td><td>Água e alimentos contaminados</td><td>Saneamento, vacina</td></tr>
+<tr><td><b>Hepatite B</b></td><td>Sangue e relação sexual</td><td>Vacina, camisinha</td></tr>
+<tr><td><b>AIDS (HIV)</b></td><td>Relação sexual, sangue, da mãe para o bebê</td><td>Camisinha, testagem, PrEP</td></tr>
+<tr><td><b>HPV</b></td><td>Relação sexual</td><td>Vacina; pode causar câncer de colo do útero</td></tr>
+<tr><td><b>Raiva</b></td><td>Mordida de animal infectado (cão, morcego)</td><td>Vacinar os animais; vacina e soro após mordida</td></tr></table></div>
+<div class="dica">🦟 Dengue, zika, chikungunya e febre amarela urbana são <b>arboviroses</b> (transmitidas por mosquitos). A melhor prevenção é acabar com os criadouros: água parada.</div>`},
+{id:"bact",t:"5. Bactérias",tempo:"25 min",h:`
+<ul><li>São <b>procariontes</b>: células <b>sem núcleo</b> organizado; o DNA fica solto no citoplasma.</li>
+<li>Têm <b>parede celular</b>, membrana, ribossomos e, muitas vezes, <b>plasmídeos</b> (pequenos DNAs circulares extras).</li>
+<li>Reproduzem-se por <b>divisão binária</b> (cissiparidade): uma bactéria se divide em duas, muito rápido.</li></ul>
+<h3>Formas</h3>
+<div class="tbl"><table><tr><th>Forma</th><th>Aparência</th></tr>
+<tr><td><b>Coco</b></td><td>Esférica (estreptococos em fileira, estafilococos em cacho)</td></tr>
+<tr><td><b>Bacilo</b></td><td>Bastão</td></tr>
+<tr><td><b>Espirilo</b></td><td>Espiral</td></tr>
+<tr><td><b>Vibrião</b></td><td>Vírgula (ex.: cólera)</td></tr></table></div>
+<h3>Bactérias também são úteis</h3>
+<ul><li><b>Decompositoras:</b> reciclam a matéria na natureza.</li>
+<li><b>Fixam nitrogênio</b> nas raízes de feijão e soja.</li>
+<li>Fazem <b>iogurte</b> e queijos (fermentação lática).</li>
+<li>A <b>microbiota intestinal</b> ajuda na digestão e na defesa.</li>
+<li>Produção de remédios e insulina (biotecnologia).</li></ul>
+<h3>Antibióticos e resistência</h3>
+<p>Antibióticos matam bactérias ou impedem que se multipliquem. Usar errado (sem receita, parar antes do fim) <b>seleciona bactérias resistentes</b>, que sobrevivem e se multiplicam: é a <b>seleção natural</b>.</p>`},
+{id:"bacterioses",t:"6. Bacterioses: doenças causadas por bactérias",tempo:"30 min",h:`
+<div class="tbl"><table><tr><th>Bacteriose</th><th>Transmissão</th><th>Prevenção / tratamento</th></tr>
+<tr><td><b>Tuberculose</b></td><td>Ar (tosse); ataca os pulmões</td><td>Vacina <b>BCG</b>; tratamento com antibióticos por meses</td></tr>
+<tr><td><b>Hanseníase</b></td><td>Contato próximo e prolongado; manchas com perda de sensibilidade</td><td>Tem cura, tratamento gratuito pelo SUS</td></tr>
+<tr><td><b>Tétano</b></td><td>Ferimento com objeto contaminado (prego enferrujado, terra)</td><td>Vacina (reforço a cada 10 anos)</td></tr>
+<tr><td><b>Cólera</b></td><td>Água e alimentos contaminados; diarreia intensa</td><td>Saneamento básico, água tratada</td></tr>
+<tr><td><b>Leptospirose</b></td><td>Urina de rato, principalmente em enchentes</td><td>Evitar contato com água de enchente, controlar ratos</td></tr>
+<tr><td><b>Sífilis</b></td><td>Relação sexual e da mãe para o bebê</td><td>Camisinha; tratamento com penicilina</td></tr>
+<tr><td><b>Gonorreia</b></td><td>Relação sexual</td><td>Camisinha; antibiótico</td></tr>
+<tr><td><b>Meningite bacteriana</b></td><td>Gotículas</td><td>Vacinas</td></tr>
+<tr><td><b>Coqueluche e difteria</b></td><td>Gotículas</td><td>Vacina (DTP, junto com tétano)</td></tr>
+<tr><td><b>Botulismo</b></td><td>Conservas e enlatados mal preparados (lata estufada)</td><td>Não consumir latas estufadas</td></tr></table></div>
+<div class="dica">⚠️ <b>Pegadinha clássica:</b> doença de <b>vírus</b> não se trata com antibiótico. Gripe, dengue e sarampo são viroses; tuberculose, tétano e cólera são bacterioses.</div>`}
+];
+
+const CARDS=[
+["Para que serve a mitose?","Crescimento, reposição de células e cicatrização."],
+["Quando o DNA é duplicado?","Na interfase, fase S."],
+["Fases da mitose","PMAT: prófase, metáfase, anáfase, telófase."],
+["Metáfase","Cromossomos alinhados no meio da célula."],
+["Anáfase","Cromátides-irmãs se separam e vão para os polos."],
+["Resultado da mitose","2 células iguais, 2n → 2n (46 → 46)."],
+["Resultado da meiose","4 células diferentes, 2n → n (46 → 23)."],
+["Crossing-over","Troca de pedaços entre homólogos na prófase I; aumenta a variabilidade."],
+["Meiose I","Reducional: o número de cromossomos cai pela metade."],
+["Câncer","Divisão celular por mitose sem controle."],
+["Vírus","Acelular, capsídeo + DNA ou RNA, parasita intracelular obrigatório."],
+["Transcriptase reversa","Enzima dos retrovírus (HIV): faz DNA a partir de RNA."],
+["Vacina x soro","Vacina previne (ativa). Soro trata, com anticorpos prontos (passiva)."],
+["Antibiótico funciona contra vírus?","Não. Só contra bactérias."],
+["Transmissor da dengue, zika e chikungunya","Mosquito Aedes aegypti."],
+["Tríplice viral","Vacina contra sarampo, caxumba e rubéola."],
+["Bactérias são…","Procariontes: sem núcleo, com parede celular."],
+["Reprodução das bactérias","Divisão binária (cissiparidade)."],
+["Formas das bactérias","Coco (esfera), bacilo (bastão), espirilo (espiral), vibrião (vírgula)."],
+["Resistência a antibióticos","Seleção natural das bactérias resistentes pelo uso errado do remédio."],
+["Tuberculose","Bactéria, pelo ar, ataca os pulmões. Vacina BCG."],
+["Tétano","Ferimento com objeto contaminado. Vacina."],
+["Leptospirose","Urina de rato, comum em enchentes."],
+["Cólera","Água contaminada. Prevenção: saneamento básico."],
+["Sífilis","Transmissão sexual. Tratamento com penicilina."]
+];
+
+const QS=[
+{p:"A mitose tem como principal função:",a:["formar gametas","crescimento e reposição de células","reduzir o número de cromossomos","produzir variabilidade genética","formar vírus"],r:1,e:"A mitose forma células iguais para o crescimento, a cicatrização e a reposição de células. Gametas vêm da meiose."},
+{p:"Em qual fase do ciclo celular o DNA é duplicado?",a:["Prófase","Metáfase","Interfase (fase S)","Anáfase","Telófase"],r:2,e:"A duplicação do DNA acontece na interfase, na fase S, antes de a divisão começar."},
+{p:"A fase da mitose em que os cromossomos ficam alinhados no meio da célula é a:",a:["prófase","metáfase","anáfase","telófase","interfase"],r:1,e:"Na metáfase os cromossomos se alinham na placa equatorial. É a melhor fase para observá-los."},
+{p:"Na anáfase da mitose:",a:["os cromossomos se condensam","os cromossomos se alinham no centro","as cromátides-irmãs se separam e vão para os polos","a célula se divide em duas","o DNA é duplicado"],r:2,e:"Na anáfase, as cromátides-irmãs se separam e migram para os polos opostos da célula."},
+{p:"Uma célula humana com 46 cromossomos sofre mitose. As células-filhas terão:",a:["23 cromossomos cada","46 cromossomos cada","92 cromossomos cada","12 cromossomos cada","números diferentes"],r:1,e:"A mitose mantém o número de cromossomos: 2n → 2n, ou seja, 46 → 46."},
+{p:"A meiose humana forma:",a:["2 células com 46 cromossomos","4 células com 23 cromossomos","2 células com 23 cromossomos","4 células com 46 cromossomos","1 célula com 92 cromossomos"],r:1,e:"A meiose faz duas divisões e forma 4 células com metade dos cromossomos (n = 23): os gametas."},
+{p:"O crossing-over, que ocorre na prófase I da meiose, é importante porque:",a:["duplica o DNA","aumenta a variabilidade genética","impede a formação de gametas","reduz a variabilidade","forma vírus"],r:1,e:"No crossing-over, cromossomos homólogos trocam pedaços. Isso gera novas combinações de genes: mais variabilidade."},
+{p:"O câncer está relacionado a:",a:["meiose descontrolada nos gametas","divisões por mitose sem controle","ausência de DNA","infecção por qualquer bactéria","excesso de vacinas"],r:1,e:"O câncer surge quando células passam a se dividir por mitose sem controle, formando tumores."},
+{p:"Os vírus são chamados de parasitas intracelulares obrigatórios porque:",a:["vivem só no intestino","só se reproduzem dentro de células vivas","fazem fotossíntese","são bactérias pequenas","têm muitas organelas"],r:1,e:"Vírus não têm célula nem metabolismo próprio: precisam da maquinaria de uma célula viva para se multiplicar."},
+{p:"Qual alternativa descreve corretamente a estrutura de um vírus?",a:["Célula com núcleo e mitocôndrias","Célula sem núcleo, com parede celular","Capsídeo de proteína com DNA ou RNA, sem célula","Apenas uma molécula de proteína","Célula vegetal pequena"],r:2,e:"Vírus são acelulares: uma cápsula de proteína (capsídeo) com DNA ou RNA."},
+{p:"Um paciente com gripe pede antibiótico. O médico nega porque:",a:["a gripe é causada por bactéria resistente","a gripe é causada por vírus e antibiótico só age em bactérias","antibiótico é vacina","a gripe é causada por fungo","antibiótico só funciona em crianças"],r:1,e:"Gripe é virose. Antibióticos combatem bactérias, não vírus. Usar sem necessidade favorece a resistência bacteriana."},
+{p:"Dengue, zika e chikungunya são transmitidas:",a:["pela água contaminada","pelo ar","pela picada do mosquito Aedes aegypti","pela urina de rato","por ferimentos com pregos"],r:2,e:"São arboviroses transmitidas pelo Aedes aegypti. A prevenção principal é eliminar a água parada."},
+{p:"A vacina tríplice viral protege contra:",a:["tétano, difteria e coqueluche","sarampo, caxumba e rubéola","gripe, dengue e zika","tuberculose, hanseníase e cólera","HIV, HPV e hepatite"],r:1,e:"A tríplice viral protege contra sarampo, caxumba e rubéola, todas viroses."},
+{p:"A diferença entre vacina e soro é:",a:["a vacina traz anticorpos prontos","a vacina estimula a produção de anticorpos; o soro já traz anticorpos prontos","os dois são antibióticos","o soro previne doenças futuras","não há diferença"],r:1,e:"Vacina = imunização ativa e preventiva. Soro = anticorpos prontos, ação rápida para tratamento."},
+{p:"As bactérias são classificadas como procariontes porque:",a:["têm núcleo organizado","não têm núcleo organizado","são acelulares","fazem meiose","não têm DNA"],r:1,e:"Procariontes não têm núcleo organizado: o DNA fica solto no citoplasma."},
+{p:"A reprodução mais comum das bactérias é:",a:["meiose","divisão binária (cissiparidade)","brotamento de vírus","fecundação","esporulação de fungos"],r:1,e:"As bactérias se reproduzem por divisão binária: uma se divide em duas iguais."},
+{p:"Uma bactéria em forma de bastão é chamada de:",a:["coco","bacilo","espirilo","vibrião","fago"],r:1,e:"Bacilo = bastão. Coco = esfera; espirilo = espiral; vibrião = vírgula."},
+{p:"O uso incorreto de antibióticos favorece bactérias resistentes porque:",a:["o remédio cria bactérias novas","as bactérias resistentes sobrevivem e se multiplicam (seleção natural)","o antibiótico vira vírus","as bactérias aprendem a resistir de propósito","o antibiótico fortalece todas as bactérias"],r:1,e:"O antibiótico mata as sensíveis; as que já eram resistentes sobrevivem e se multiplicam. É seleção natural."},
+{p:"A tuberculose é uma bacteriose que:",a:["é transmitida por mosquito","é transmitida pelo ar e atinge principalmente os pulmões","não tem tratamento","é causada por vírus","é transmitida por urina de rato"],r:1,e:"A tuberculose passa pelo ar (tosse) e ataca principalmente os pulmões. A vacina é a BCG e há tratamento com antibióticos."},
+{p:"Após uma enchente, várias pessoas tiveram febre e dores musculares por contato com a água contaminada por urina de rato. A doença mais provável é:",a:["dengue","leptospirose","tuberculose","sarampo","gripe"],r:1,e:"A leptospirose é causada por bactéria eliminada na urina de ratos, comum em enchentes."},
+{p:"Um ferimento com prego enferrujado pode causar tétano. A prevenção é:",a:["antibiótico diário","vacina antitetânica","tomar soro todo mês","evitar mosquitos","beber água tratada"],r:1,e:"O tétano é prevenido com a vacina antitetânica (reforço a cada 10 anos)."},
+{p:"A cólera, causada por bactéria, é prevenida principalmente com:",a:["vacina BCG","saneamento básico e água tratada","repelente","camisinha","eliminar água parada"],r:1,e:"A cólera se transmite por água e alimentos contaminados. Saneamento básico e água tratada são a principal prevenção."}
+];
+
+const BOLSO=["<b>Mitose</b>: crescimento e reposição · 2 células iguais · 46 → 46.","DNA duplica na <b>interfase (fase S)</b>.","<b>PMAT</b>: prófase (condensa) · metáfase (meio) · anáfase (separa) · telófase (termina).","<b>Meiose</b>: gametas · 4 células diferentes · 46 → 23 · <b>crossing-over</b> = variabilidade.","<b>Câncer</b> = mitose sem controle.","<b>Vírus</b>: acelular, capsídeo + DNA ou RNA, parasita intracelular obrigatório.","<b>HIV</b>: retrovírus, transcriptase reversa, ataca linfócitos T CD4.","<b>Vacina</b> previne · <b>soro</b> trata · <b>antibiótico não age em vírus</b>.","Viroses: gripe, COVID, <b>dengue/zika/chikungunya (Aedes)</b>, sarampo, febre amarela, HPV, hepatites, raiva, pólio.","<b>Bactérias</b>: procariontes, parede celular, divisão binária. Coco, bacilo, espirilo, vibrião.","Bacterioses: <b>tuberculose</b> (ar, BCG) · <b>tétano</b> (ferimento) · <b>cólera</b> (água) · <b>leptospirose</b> (urina de rato) · <b>sífilis</b> (sexual).","Resistência a antibiótico = <b>seleção natural</b>."];
+const CHK=["Sei para que serve a mitose","Sei as fases da mitose (PMAT)","Diferencio mitose e meiose","Sei o que é crossing-over","Explico o que é um vírus","Diferencio vacina, soro e antibiótico","Sei como se transmitem e se previnem as principais viroses","Sei as características das bactérias e suas formas","Explico a resistência a antibióticos","Sei transmissão e prevenção das principais bacterioses"];
+
+function prog(){
+  const tot=PARTES.length+QS.length+CHK.length;
+  const feito=Object.keys(S.lidas).length+Object.keys(S.q).length+Object.values(S.chk).filter(Boolean).length;
+  $("prog").style.width=Math.round(feito/tot*100)+"%";
+  $("sub").textContent=`Progresso: ${Math.round(feito/tot*100)}% · ${Object.values(S.q).filter(x=>x.ok).length}/${QS.length} exercícios certos`;
+}
+let aba="estudar",qi=0,flipOn=false;
+function estudar(){
+  return `<div class="card"><span class="tag">Plano de estudo</span><h2>Olá, Kauã! 👋</h2><p>Revisão para a <b>prova de recuperação de Biologia (10/12)</b>, com todo o conteúdo da lista da escola: divisão celular, vírus, viroses, bactérias e bacterioses. Estude na ordem e use a aba ⚡ Revisão antes da prova. Toque para abrir.</p>
+  <span class="pill">⏱ ~3h no total</span><span class="pill">📖 6 partes</span><span class="pill">✍️ 22 exercícios</span></div>`+
+  PARTES.map((p,i)=>`<div class="acc" id="acc-${p.id}"><button onclick="abrir('${p.id}')"><span>${p.t}${S.lidas[p.id]?'<span class="ok">✓ lido</span>':''}</span><span class="seta">›</span></button><div class="body">
+   <p style="color:var(--cinza);font-size:13px">⏱ ${p.tempo}</p>${p.h}
+   <button class="btn y" style="margin-top:8px" onclick="lido('${p.id}')">${S.lidas[p.id]?"✓ Parte concluída":"Terminei esta parte ✓"}</button></div></div>`).join("")+
+  `<div class="card"><p style="margin:0">Depois de ler, vá em <b>🃏 Cartões</b> para memorizar e em <b>✍️ Exercícios</b> para treinar.</p></div>`;
+}
+function abrir(id){const el=$("acc-"+id);el.classList.toggle("on")}
+function lido(id){S.lidas[id]=1;save();render();setTimeout(()=>{const n=PARTES.findIndex(p=>p.id===id)+1;if(PARTES[n])$("acc-"+PARTES[n].id).classList.add("on")},50)}
+function cartoes(){
+  const i=S.card%CARDS.length,c=CARDS[i];
+  return `<div class="card"><span class="tag">Cartões de memória</span><p style="margin:0">Leia a frente, tente lembrar a resposta e toque no cartão para virar.</p></div>
+  <div class="flip ${flipOn?'on':''}" onclick="virar()"><div class="in"><div class="f">${c[0]}<small>Toque para ver a resposta · ${i+1} de ${CARDS.length}</small></div><div class="v">${c[1]}<small>Toque para voltar</small></div></div></div>
+  <div class="row"><button class="btn s" onclick="mudar(-1)">‹ Anterior</button><button class="btn p" onclick="mudar(1)">Próximo ›</button></div>
+  <button class="btn s" style="width:100%;margin-top:10px" onclick="embaralhar()">🔀 Embaralhar</button>`;
+}
+function virar(){flipOn=!flipOn;document.querySelector(".flip").classList.toggle("on",flipOn)}
+function mudar(d){flipOn=false;S.card=(S.card+d+CARDS.length)%CARDS.length;save();render()}
+function embaralhar(){for(let i=CARDS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[CARDS[i],CARDS[j]]=[CARDS[j],CARDS[i]]}S.card=0;flipOn=false;save();render()}
+function exercicios(){
+  const feitos=Object.keys(S.q).length,cert=Object.values(S.q).filter(x=>x.ok).length;
+  if(qi>=QS.length){
+    const pct=Math.round(cert/QS.length*100);
+    return `<div class="card" style="text-align:center"><span class="tag">Resultado</span><div class="big">${cert}/${QS.length}</div><p><b>${pct>=80?"Excelente, Kauã! Pronto para a recuperação de Biologia 🚀":pct>=60?"Bom! Revise os que errou 💪":"Releia os resumos e tente de novo 📚"}</b></p>
+    <button class="btn y" onclick="refazer()">Refazer exercícios</button><button class="btn s" style="width:100%;margin-top:8px" onclick="qi=0;render()">Ver as questões de novo</button></div>`;
+  }
+  const q=QS[qi],r=S.q[qi];
+  let h=`<div class="card"><span class="tag">Exercício ${qi+1} de ${QS.length}</span><div class="q">${q.p}</div>`+
+  ordem(qi).map((k,pos)=>{let c="";if(r){if(k===q.r)c="c";else if(k===r.esc)c="e"}return `<button class="alt ${c}" onclick="resp(${k})"><span class="l">${"ABCDE"[pos]}</span><span>${q.a[k]}</span></button>`}).join("");
+  if(r)h+=`<div class="exp ${r.ok?'c':'e'}"><b>${r.ok?"✅ Acertou!":"❌ Não foi dessa vez. Resposta: "+"ABCDE"[ordem(qi).indexOf(q.r)]}</b><br>${q.e}</div>`;
+  h+=`</div><div class="row"><button class="btn s" onclick="qi=Math.max(0,qi-1);render()" ${qi===0?"disabled":""}>‹ Voltar</button><button class="btn p" onclick="qi++;render()">${qi===QS.length-1?"Ver resultado":"Próximo ›"}</button></div>
+  <p style="text-align:center;color:var(--cinza);font-size:13px;margin-top:10px">${cert} certos de ${feitos} respondidos</p>`;
+  return h;
+}
+function ordem(i){let t=(i+1)*2654435761+55>>>0;const rnd=()=>{t+=0x6D2B79F5;let x=t;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296};const a=[0,1,2,3,4];for(let k=4;k>0;k--){const j=Math.floor(rnd()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function resp(k){if(S.q[qi])return;S.q[qi]={esc:k,ok:k===QS[qi].r};try{navigator.vibrate&&navigator.vibrate(k===QS[qi].r?60:[80,60,80])}catch(e){};save();render()}
+function refazer(){S.q={};qi=0;save();render()}
+function revisao(){
+  return `<div class="card"><span class="tag">Resumo de bolso</span><h2>⚡ Revise em 5 minutos</h2><p style="color:var(--cinza)">Leia antes de dormir e de manhã, antes da prova.</p><ul>${BOLSO.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="card chk"><span class="tag">Checklist</span><h2>Eu já sei…</h2>${CHK.map((t,i)=>`<label><input type="checkbox" ${S.chk[i]?"checked":""} onchange="S.chk[${i}]=this.checked;save()">${t}</label>`).join("")}</div>`;
+}
+function render(){
+  const V={estudar,cartoes,exercicios,revisao};
+  $("app").innerHTML=V[aba]()+FOOT;prog();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{aba=b.dataset.t;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("on",x===b));flipOn=false;render();window.scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
